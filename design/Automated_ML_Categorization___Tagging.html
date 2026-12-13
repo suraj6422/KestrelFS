@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KestrelFS — Automated ML Categorization &amp; Tagging</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="40745b7b58baae08===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#476363',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE9E8',
+        'light-on-secondary-container': '#4D6969',
+        'light-tertiary': '#743C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#975000',
+        'light-on-tertiary-container': '#FFD8BB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#9DEDEC',
+        'dark-secondary': '#AECCCC',
+        'dark-on-secondary': '#183535',
+        'dark-secondary-container': '#324E4E',
+        'dark-on-secondary-container': '#A0BEBD',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#975000',
+        'dark-on-tertiary-container': '#FFD8BB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#016A6A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex w-full">
+
+    <!-- Left Navigation & ML Category Rail (Shell Parity) -->
+    <aside class="w-64 shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_lock</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">KestrelFS</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant block">ML Vault · v2.4</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary App Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm text-label-sm text-light-on-surface-variant uppercase">Workspace</span>
+          <a href="../smart-file-explorer/SmartFileExplorer.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_managed</span>
+              <span>Smart Explorer</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">589</span>
+          </a>
+          <a href="#ml-tagging" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+              <span>AI Agent</span>
+            </span>
+            <span class="px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="#security" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+              <span>CIA Security</span>
+            </span>
+            <span class="text-label-sm text-success">98%</span>
+          </a>
+        </nav>
+
+        <!-- ML-Separated File Categories -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between px-gutter-sm">
+            <span class="text-label-sm text-light-on-surface-variant uppercase">ML Separation</span>
+            <span class="text-label-sm text-light-primary">Auto</span>
+          </div>
+          <button type="button" data-ml-filter="all" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface bg-light-surface-container font-body text-body-sm text-left">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">apps</span>
+              <span>All classified</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">589</span>
+          </button>
+          <button type="button" data-ml-filter="Visual Media" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm text-left transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_library</span>
+              <span>Visual Media</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">412</span>
+          </button>
+          <button type="button" data-ml-filter="Legal &amp; Contracts" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm text-left transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">gavel</span>
+              <span>Legal &amp; Contracts</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">48</span>
+          </button>
+          <button type="button" data-ml-filter="Financial &amp; Tax" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm text-left transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">receipt_long</span>
+              <span>Financial &amp; Tax</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">19</span>
+          </button>
+          <button type="button" data-ml-filter="Design &amp; CAD" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm text-left transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_in_ar</span>
+              <span>Design &amp; CAD</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">86</span>
+          </button>
+          <button type="button" data-ml-filter="Code &amp; Keys" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-body text-body-sm text-left transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">vpn_key</span>
+              <span>Code &amp; Keys</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums">24</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CIA Triad Vault Health Summary -->
+      <section aria-label="CIA Triad Posture" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-light-on-surface">CIA Background Guard</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Enforcing</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs text-body-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-light-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-success" aria-hidden="true">lock</span>
+              <span>Confidentiality</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">97.9%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-light-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-warning" aria-hidden="true">fingerprint</span>
+              <span>Integrity</span>
+            </span>
+            <span class="font-mono text-mono-sm text-warning tabular-nums">2 pending</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-light-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-sm text-success" aria-hidden="true">cloud_done</span>
+              <span>Availability</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">3/3 nodes</span>
+          </div>
+        </div>
+        <p class="pt-gutter-xs border-t border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">
+          Policy: Auto-seal · Hash on write
+        </p>
+      </section>
+    </aside>
+
+    <!-- Main ML Categorization & Tagging Canvas -->
+    <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top Bar (Shell Parity) -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="ml-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-gutter-xs focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+          <input id="ml-search-input" type="search" aria-label="Search ML tags, visual labels, or file types" placeholder="Search ML tags, visual labels, or MIME types..." class="w-full bg-transparent border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center p-1 text-light-primary hover:text-light-primary-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Export audit</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="retrain-ml-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Run AI sort</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Heading & ML Pipeline Summary Metrics -->
+      <section aria-label="ML Categorization Overview" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Automated ML Categorization &amp; Tagging</h1>
+            <p class="text-body-sm text-light-on-surface-variant">Background vision, OCR, and binary signature models separating incoming files and applying CIA tags</p>
+          </div>
+          <span id="ml-pipeline-status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span>
+            <span>Models Running · 14 queued</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 items-stretch gap-gutter-md">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Auto-Categorized</h2>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">589 files</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">category</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">98.9% average classification confidence</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Active ML Models</h2>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">3 pipelines</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">model_training</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vision v3 · DocOCR · CAD/MIME Inspector</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Needs Review</h2>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">6 items</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-warning" aria-hidden="true">rule</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Below 85% threshold or mixed content</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Visual & Semantic ML Tagging Clusters (Google Photos-style) -->
+      <section aria-label="ML Visual and Semantic Tag Clusters" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Smart Tagging Rules &amp; Visual Clusters</h2>
+            <p class="text-body-sm text-light-on-surface-variant">ML extracts objects, text entities, and sensitivity tiers automatically on ingest</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">Auto-route &gt;= 92%</span>
+        </div>
+
+        <div class="grid grid-cols-3 items-stretch gap-gutter-md">
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARXPU4Yk0lcsTt5mdY5D5G7uW_0Az-HU06BNsk-Pd_3tl6ebD93Z8j_C0iPplAlzUpsEgVKx6WCxh_9OekXuNSUWkh3eCX20VgtUwR0YDt3uHTaqtt8UFEF-BOf1bO3DmWb95rA1ltRGvoX23wna0CWnxR-r8KUcZ7JkDfaNOOKc6I-d7fYt_SqtzTCoP90uXGrdcUKJSpUh7f9eItegaoO4-__VptB2dqjwwk1E9w6OEHO05CLN2LjAlTDqUW-udzaaJT" alt="Concrete and glass building facade detected by Vision v3" class="w-full h-28 object-cover" data-stitch-original-src="0945840ff57ecce1===../../images/cluster_architecture_shoot.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface">Vision v3 · Architecture</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Auto-tags RAW &amp; JPG shoots by scene</p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Facade</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Daylight</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">AES-256</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA74KdMicWXh3l_cEvPud54KoY3aZGtsJtswVAz-0YfKUN8Byg793_bTbk1KfdoFuD-mKzMkJ1QihB8bSSvOhKg48bdy5BirClnYvyShsLcZrOeIbrwNIWst3eASgJWEQXfFfcq7F4m47S1DmZb1SWHqJJDnVPEk30SYZAX5bf-2qF3JtuLACwPAN1JgrgIdvWSg-5D5Hqun3rlhi4BWAMm5YCTYqERzWeEWso0Ip776Kgbdpos4y717B452KAYWTWS" alt="Hardware prototype on studio desk detected by CAD Inspector" class="w-full h-28 object-cover" data-stitch-original-src="d2630bcb7648f65a===../../images/cluster_studio_hardware.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface">CAD &amp; Prototype Classifier</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Detects STEP assemblies &amp; renders</p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Aluminum</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">3D STEP</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Team Vault</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVyRZrhKJTFJJUX2NGEkKLzbSjvmi51n0O-C0cwBR_3onK0UIK0JwPG8khq_tYskxiCWVeD-QjuU-BWL_OxoNUcVNQ2z7yNE7xVh5ERHXnDHjp4Thts-WL-uKv9CnjVjVG2Z7c5j7l8_YgFaV0ZkxOZ5qx-ACUa8-1e1EfQDfK60H3gZmy1ZxTSXxrf57N_aL3ctieAYyOWHYpFCgWn5MmEkyuAZCq_ha8w6bZpKI1-q3J-HQA6SOdaD2NCQ" alt="Legal documents and blueprints detected by DocOCR" class="w-full h-28 object-cover" data-stitch-original-src="1561e7117c8820ba===../../images/cluster_field_notes.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface">DocOCR · Legal &amp; NDA</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Extracts clauses, dates &amp; PII risk</p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Contract</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">PII Guard</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">Strict CIA</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Automated Tagging & Separation Table -->
+      <section aria-label="ML Tagging Queue" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter ML tagging queue">
+            <button data-queue-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">All tagged</span>
+            </button>
+            <button data-queue-filter="review" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Needs review</span>
+            </button>
+            <button data-queue-filter="auto" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Auto-routed</span>
+            </button>
+          </div>
+          <span id="ml-queue-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Showing 5 items</span>
+        </div>
+
+        <!-- COMPONENT: table-selectable -->
+        <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">File</span>
+                </th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">ML Tags</span>
+                </th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">Confidence</span>
+                </th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm text-light-on-surface-variant">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">Routing</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr aria-selected="true" data-ml-row data-status="auto" data-category="Visual Media" data-file="Atrium_North_04.CR3" data-model="Vision v3 · Scene &amp; EXIF" data-features="Concrete, Glass, Daylight, Canon R5" data-rule="Auto-route to Architecture Shoot + AES-256" class="bg-light-secondary-container/30 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">Atrium_North_04.CR3</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Visual Media</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Architecture</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">RAW</span>
+                  </div>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">99.2%</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Auto-routed</span>
+                </td>
+              </tr>
+
+              <tr aria-selected="false" data-ml-row data-status="review" data-category="Legal &amp; Contracts" data-file="Scan_Exhibit_B_09.pdf" data-model="DocOCR · Entity Extractor" data-features="Handwritten notes, Floorplan, Unclear date" data-rule="Hold in Review Queue (&lt; 85% threshold)" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">Scan_Exhibit_B_09.pdf</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Legal &amp; Contracts</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Exhibit</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Blueprint</span>
+                  </div>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="font-mono text-mono-sm text-warning tabular-nums">78.4%</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm whitespace-nowrap">Needs review</span>
+                </td>
+              </tr>
+
+              <tr aria-selected="false" data-ml-row data-status="auto" data-category="Financial &amp; Tax" data-file="Stripe_Payouts_Q4.csv" data-model="DocOCR · Tabular Schema" data-features="Currency columns, Tax ID, Settlement dates" data-rule="Auto-route to Financial &amp; Tax + Immutable" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">Stripe_Payouts_Q4.csv</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Financial &amp; Tax</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Ledger</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">PII</span>
+                  </div>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">98.7%</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Auto-routed</span>
+                </td>
+              </tr>
+
+              <tr aria-selected="false" data-ml-row data-status="auto" data-category="Design &amp; CAD" data-file="Bracket_Mount_v2.step" data-model="CAD Inspector · Geometry" data-features="B-Rep solid, Metric tolerance, Aluminum" data-rule="Auto-route to Hardware Prototypes" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">Bracket_Mount_v2.step</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Design &amp; CAD</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">3D CAD</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Prototype</span>
+                  </div>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">97.5%</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Auto-routed</span>
+                </td>
+              </tr>
+
+              <tr aria-selected="false" data-ml-row data-status="review" data-category="Code &amp; Keys" data-file="staging_env_backup.txt" data-model="Secret Scanner · Entropy" data-features="High-entropy token pattern detected" data-rule="Quarantine &amp; prompt for Hardware Enclave" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change">
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">staging_env_backup.txt</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Code &amp; Keys</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Secret</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Config</span>
+                  </div>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="font-mono text-mono-sm text-warning tabular-nums">82.1%</span>
+                </td>
+                <td class="px-gutter-sm py-gutter-sm">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm whitespace-nowrap">Needs review</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right ML Feature & Tagging Inspector -->
+    <aside class="w-80 shrink-0 min-h-screen bg-light-surface-container-low border-l border-light-outline-variant p-gutter-md flex flex-col gap-gutter-lg">
+      <section aria-label="ML Tagging Inspector" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="text-label-sm text-light-on-surface-variant uppercase">ML Inspector</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">Auto-Tag</span>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div>
+            <h2 id="ml-inspector-file" class="font-headline text-title-md text-light-on-surface break-all">Atrium_North_04.CR3</h2>
+            <p id="ml-inspector-model" class="text-body-sm text-light-on-surface-variant">Vision v3 · Scene &amp; EXIF</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <span class="text-label-sm text-light-on-surface">Extracted Features</span>
+            <p id="ml-inspector-features" class="font-mono text-mono-sm text-light-on-surface-variant">Concrete, Glass, Daylight, Canon R5</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <span class="text-label-sm text-light-on-surface">Applied CIA &amp; Routing Rule</span>
+            <p id="ml-inspector-rule" class="text-body-sm text-light-on-surface-variant">Auto-route to Architecture Shoot + AES-256</p>
+          </div>
+
+          <!-- Editable Tag Chips -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <span class="text-label-sm text-light-on-surface">Assigned Tags</span>
+            <div id="ml-inspector-tags" class="flex flex-wrap gap-gutter-xs">
+              <!-- COMPONENT: chip-input -->
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-sm pr-gutter-xs py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Architecture</span>
+                <button type="button" data-remove-tag aria-label="Remove Architecture tag" class="inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-high p-0.5 text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                </button>
+              </span>
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-sm pr-gutter-xs py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Confidential</span>
+                <button type="button" data-remove-tag aria-label="Remove Confidential tag" class="inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-high p-0.5 text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                </button>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button id="approve-tag-btn" type="button" class="flex-1 px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-lg transition-colors duration-state-change ease-state-change">
+              Approve tags
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Automation Policy Card -->
+      <section aria-label="Background ML Policy" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-light-on-surface">Security-Conscious ML</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">On-Device</span>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">
+          All vision, OCR, and secret-scanning models run locally inside an encrypted enclave. No file bytes leave your vault.
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const mlRows = Array.from(document.querySelectorAll('[data-ml-row]'));
+      const inspectorFile = document.getElementById('ml-inspector-file');
+      const inspectorModel = document.getElementById('ml-inspector-model');
+      const inspectorFeatures = document.getElementById('ml-inspector-features');
+      const inspectorRule = document.getElementById('ml-inspector-rule');
+      const queueCount = document.getElementById('ml-queue-count');
+      const pipelineStatus = document.getElementById('ml-pipeline-status');
+
+      mlRows.forEach((row) => {
+        row.addEventListener('click', () => {
+          mlRows.forEach((r) => {
+            r.setAttribute('aria-selected', 'false');
+            r.classList.remove('bg-light-secondary-container/30');
+          });
+          row.setAttribute('aria-selected', 'true');
+          row.classList.add('bg-light-secondary-container/30');
+          inspectorFile.textContent = row.dataset.file;
+          inspectorModel.textContent = row.dataset.model;
+          inspectorFeatures.textContent = row.dataset.features;
+          inspectorRule.textContent = row.dataset.rule;
+        });
+      });
+
+      function filterRows(mode, byCategory) {
+        let visible = 0;
+        mlRows.forEach((row) => {
+          const match =
+            mode === 'all' ||
+            (byCategory ? row.dataset.category === mode : row.dataset.status === mode);
+          row.hidden = !match;
+          if (match) visible++;
+        });
+        queueCount.textContent = `Showing ${visible} items`;
+      }
+
+      document.querySelectorAll('[data-queue-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-queue-filter]').forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low whitespace-nowrap transition-colors duration-state-change ease-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary whitespace-nowrap transition-colors duration-state-change ease-state-change';
+          filterRows(btn.dataset.queueFilter, false);
+        });
+      });
+
+      document.querySelectorAll('[data-ml-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.mlFilter;
+          filterRows(val, val !== 'all');
+        });
+      });
+
+      document.querySelectorAll('[data-remove-tag]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chip = btn.closest('[data-component-id="chip-input"]');
+          if (chip) chip.remove();
+        });
+      });
+
+      document.getElementById('retrain-ml-btn').addEventListener('click', () => {
+        pipelineStatus.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span><span>Models Synced · 0 queued</span>';
+      });
+
+      document.getElementById('approve-tag-btn').addEventListener('click', () => {
+        const activeRow = mlRows.find((r) => r.getAttribute('aria-selected') === 'true');
+        if (activeRow) {
+          activeRow.dataset.status = 'auto';
+          const badge = activeRow.querySelector('td:last-child span');
+          if (badge) {
+            badge.className = 'px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap';
+            badge.textContent = 'Auto-routed';
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

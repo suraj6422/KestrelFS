@@ -1,0 +1,6 @@
+{
+  "name": "KestrelFS",
+  "description": "Intelligent ML file explorer, automated categorization vault, natural language search, and CIA security guard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

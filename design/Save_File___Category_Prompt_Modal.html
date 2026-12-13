@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KestrelFS — Save File Category Prompt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="40745b7b58baae08===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#476363',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE9E8',
+        'light-on-secondary-container': '#4D6969',
+        'light-tertiary': '#743C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#975000',
+        'light-on-tertiary-container': '#FFD8BB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#9DEDEC',
+        'dark-secondary': '#AECCCC',
+        'dark-on-secondary': '#183535',
+        'dark-secondary-container': '#324E4E',
+        'dark-on-secondary-container': '#A0BEBD',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#975000',
+        'dark-on-tertiary-container': '#FFD8BB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#016A6A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- Modal Overlay Backdrop over Workspace -->
+  <div class="min-h-screen w-full bg-light-surface-dim flex items-center justify-center p-gutter-lg relative">
+    <div aria-hidden="true" class="fixed inset-0 bg-light-scrim/35"></div>
+
+    <!-- Centered Save & Categorize Pop-Up Dialog -->
+    <div role="dialog" aria-modal="true" aria-labelledby="save-modal-title" class="relative z-10 w-full max-w-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <!-- Dialog Header -->
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">drive_file_move</span>
+          </div>
+          <div>
+            <h1 id="save-modal-title" class="font-headline text-headline-md text-light-on-surface">Choose Category Before Saving</h1>
+            <p class="text-body-sm text-light-on-surface-variant">Select where KestrelFS should file and seal this document</p>
+          </div>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close save dialog" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- File Being Saved -->
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">description</span>
+          <div class="min-w-0">
+            <span class="font-body text-title-md text-light-on-surface block truncate">Meridian_Amendment_Q4.pdf</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3.6 MB · Detected: Contract Clauses &amp; Signature</span>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm whitespace-nowrap shrink-0">ML 96.8%</span>
+      </div>
+
+      <!-- Selectable Category Options -->
+      <fieldset class="flex flex-col gap-gutter-xs">
+        <legend class="text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs">Target ML Category</legend>
+
+        <label data-cat-option data-cia="AES-256-GCM · SHA-256 · Legal Hold (3/3 Nodes)" class="flex items-center justify-between gap-gutter-md rounded-md border border-light-primary bg-light-secondary-container/30 px-gutter-md py-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <input type="radio" name="save-category" value="Legal &amp; Contracts" checked class="text-light-primary focus:ring-light-primary border-light-outline">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">gavel</span>
+            <span>
+              <span class="font-body text-title-md text-light-on-surface block">Legal &amp; Contracts</span>
+              <span class="text-body-sm text-light-on-surface-variant block">AES-256-GCM + SHA-256 + Legal Hold</span>
+            </span>
+          </span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm whitespace-nowrap">Recommended</span>
+        </label>
+
+        <label data-cat-option data-cia="AES-256-GCM · SHA-256 · Immutable Audit (3/3 Nodes)" class="flex items-center justify-between gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary px-gutter-md py-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <input type="radio" name="save-category" value="Financial &amp; Tax" class="text-light-primary focus:ring-light-primary border-light-outline">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+            <span>
+              <span class="font-body text-title-md text-light-on-surface block">Financial &amp; Tax</span>
+              <span class="text-body-sm text-light-on-surface-variant block">AES-256-GCM + Immutable Audit Trail</span>
+            </span>
+          </span>
+        </label>
+
+        <label data-cat-option data-cia="AES-256-GCM · EXIF Scrubbed · 3/3 Nodes" class="flex items-center justify-between gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary px-gutter-md py-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <input type="radio" name="save-category" value="Visual Media" class="text-light-primary focus:ring-light-primary border-light-outline">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">photo_library</span>
+            <span>
+              <span class="font-body text-title-md text-light-on-surface block">Visual Media</span>
+              <span class="text-body-sm text-light-on-surface-variant block">Vision v3 indexing + EXIF privacy scrub</span>
+            </span>
+          </span>
+        </label>
+
+        <label data-cat-option data-cia="Team Vault AES-256 · Version Lock · 3/3 Nodes" class="flex items-center justify-between gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary px-gutter-md py-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <input type="radio" name="save-category" value="Design &amp; CAD" class="text-light-primary focus:ring-light-primary border-light-outline">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">view_in_ar</span>
+            <span>
+              <span class="font-body text-title-md text-light-on-surface block">Design &amp; CAD</span>
+              <span class="text-body-sm text-light-on-surface-variant block">Team Vault encryption + revision lock</span>
+            </span>
+          </span>
+        </label>
+
+        <label data-cat-option data-cia="Hardware Enclave · Zero-Knowledge · Air-gapped" class="flex items-center justify-between gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary px-gutter-md py-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <input type="radio" name="save-category" value="Code &amp; Keys" class="text-light-primary focus:ring-light-primary border-light-outline">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">vpn_key</span>
+            <span>
+              <span class="font-body text-title-md text-light-on-surface block">Code &amp; Keys</span>
+              <span class="text-body-sm text-light-on-surface-variant block">Hardware enclave + zero-knowledge seal</span>
+            </span>
+          </span>
+        </label>
+      </fieldset>
+
+      <!-- CIA Policy Preview Bar -->
+      <div class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span class="flex items-center gap-gutter-xs text-label-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">verified_user</span>
+          <span>CIA on save:</span>
+        </span>
+        <span id="save-cia-preview" class="font-mono text-mono-sm text-light-on-surface-variant">AES-256-GCM · SHA-256 · Legal Hold (3/3 Nodes)</span>
+      </div>
+
+      <!-- Remember Choice Checkbox -->
+      <label class="flex items-center gap-gutter-sm text-body-sm text-light-on-surface-variant cursor-pointer">
+        <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+        <span>Remember this category for similar contract PDFs</span>
+      </label>
+
+      <!-- Modal Footer Actions -->
+      <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <span id="save-feedback" class="font-mono text-mono-sm text-success" hidden>Saved &amp; sealed to Legal &amp; Contracts</span>
+        <div class="flex items-center gap-gutter-sm ml-auto">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Cancel</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="confirm-save-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Save &amp; seal file</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const options = Array.from(document.querySelectorAll('[data-cat-option]'));
+      const ciaPreview = document.getElementById('save-cia-preview');
+      const feedback = document.getElementById('save-feedback');
+      let selectedCategory = 'Legal & Contracts';
+
+      options.forEach((opt) => {
+        const radio = opt.querySelector('input[type="radio"]');
+        radio.addEventListener('change', () => {
+          options.forEach((o) => {
+            o.classList.remove('border-light-primary', 'bg-light-secondary-container/30');
+            o.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          });
+          opt.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          opt.classList.add('border-light-primary', 'bg-light-secondary-container/30');
+          selectedCategory = radio.value;
+          ciaPreview.textContent = opt.dataset.cia;
+          feedback.hidden = true;
+        });
+      });
+
+      document.getElementById('confirm-save-btn').addEventListener('click', () => {
+        feedback.textContent = `Saved & sealed to ${selectedCategory}`;
+        feedback.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
